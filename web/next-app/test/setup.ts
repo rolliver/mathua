@@ -109,6 +109,33 @@ globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
   return nativeFetch(input, init)
 }) as typeof fetch
 
+// jsdom's Blob omits .stream(), while Node's Response calls it when given a
+// Blob body and returns a Node Blob from .blob() instead of jsdom's Blob.
+if (typeof Blob !== 'undefined' && typeof Blob.prototype.stream !== 'function') {
+  Blob.prototype.stream = function (this: Blob) {
+    return new ReadableStream<Uint8Array<ArrayBuffer>>({
+      start: async (controller) => {
+        try {
+          const buf = await this.arrayBuffer()
+          if (buf.byteLength > 0) controller.enqueue(new Uint8Array(buf))
+          controller.close()
+        } catch (err) {
+          controller.error(err)
+        }
+      },
+    })
+  }
+}
+
+if (typeof Response !== 'undefined' && typeof Blob !== 'undefined') {
+  const nativeBlob = Response.prototype.blob
+  Response.prototype.blob = async function (this: Response) {
+    const out = await nativeBlob.call(this)
+    if (out instanceof Blob) return out
+    return new Blob([await out.arrayBuffer()], { type: out.type })
+  }
+}
+
 afterEach(() => {
   cleanup()
 })
