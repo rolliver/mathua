@@ -14,7 +14,7 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 		KPLabel:      "The halving argument",
 		Domain:       "data_structures_algorithms",
 		Kind:         KindAssumption,
-		Prompt:       "Select every condition that binary search needs so that it finds the target in O(log n) time.",
+		Prompt:       "Select every condition that binary search needs so that it finds the target in $O(\\log n)$ time.",
 		Origin: Provenance{
 			SourceTitle: "CLRS, Introduction to Algorithms, binary search",
 			Note:        "The conditions, wording and distractors were written for this exercise.",
@@ -44,7 +44,7 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 		KPLabel:      "The recurrence",
 		Domain:       "data_structures_algorithms",
 		Kind:         KindAssumption,
-		Prompt:       "Select every condition that is necessary for merge sort to run in O(n log n) time.",
+		Prompt:       "Select every condition that is necessary for merge sort to run in $O(n \\log n)$ time.",
 		Origin: Provenance{
 			SourceTitle: "CLRS, Introduction to Algorithms, merge sort",
 			Note:        "The recurrence conditions and their wording are original to this exercise.",
@@ -61,7 +61,7 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 			"o3": RoleIrrelevant,
 			"o4": RoleNecessary,
 		},
-		Explanation: "The recurrence has two subproblems of at most half the size and a linear merge, and that balance is what yields n log n. An already sorted input would make the merge trivial, which is a special case, not a requirement.",
+		Explanation: "The recurrence has two subproblems of at most half the size and a linear merge, and that balance is what yields $n \\log n$. An already sorted input would make the merge trivial, which is a special case, not a requirement.",
 	},
 	{
 		ID:           "reason.assumption.union_find",
@@ -242,16 +242,16 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 		KPLabel:      "Asymptotic classes",
 		Domain:       "data_structures_algorithms",
 		Kind:         KindCounterexample,
-		Prompt:       "Which example disproves the claim that an O(n log n) algorithm is faster than an O(n^2) algorithm on every input?",
+		Prompt:       "Which example disproves the claim that an $O(n \\log n)$ algorithm is faster than an $O(n^2)$ algorithm on every input?",
 		Origin: Provenance{
 			SourceTitle: "CLRS, Introduction to Algorithms, asymptotic notation",
 			Note:        "The constant-factor comparison and the four cases are original to this exercise.",
 		},
 		Options: []Option{
-			{ID: "c1", Text: "An O(n log n) algorithm with a large constant factor on an input of size 10, compared with an O(n^2) algorithm with a small constant factor."},
-			{ID: "c2", Text: "An O(n log n) algorithm and an O(n^2) algorithm on an input of size 10^9, with constants chosen so the O(n log n) algorithm is faster."},
-			{ID: "c3", Text: "Two algorithms with the same O(n log n) complexity."},
-			{ID: "c4", Text: "An O(n^2) algorithm and an O(n^3) algorithm on a large input."},
+			{ID: "c1", Text: "An $O(n \\log n)$ algorithm with a large constant factor on an input of size 10, compared with an $O(n^2)$ algorithm with a small constant factor."},
+			{ID: "c2", Text: "An $O(n \\log n)$ algorithm and an $O(n^2)$ algorithm on an input of size $10^9$, with constants chosen so the $O(n \\log n)$ algorithm is faster."},
+			{ID: "c3", Text: "Two algorithms with the same $O(n \\log n)$ complexity."},
+			{ID: "c4", Text: "An $O(n^2)$ algorithm and an $O(n^3)$ algorithm on a large input."},
 		},
 		CounterexampleVerdicts: map[string]Verdict{
 			"c1": {HypothesesHold: true, ConclusionHold: false},
@@ -483,17 +483,17 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 		KPLabel:      "The height bound",
 		Domain:       "data_structures_algorithms",
 		Kind:         KindProofOrder,
-		Prompt:       "Order the decision-tree argument for the comparison-sorting lower bound on n distinct keys.",
+		Prompt:       "Order the decision-tree argument for the comparison-sorting lower bound on $n$ distinct keys.",
 		Origin: Provenance{
 			SourceTitle: "CLRS, Introduction to Algorithms, the comparison-sort lower bound",
 			Note:        "The decision-tree steps are paraphrased in original wording for this exercise.",
 		},
 		Steps: []Step{
 			{ID: "s1", Text: "A comparison sort learns about the input only from the outcomes of comparisons between keys."},
-			{ID: "s2", Text: "A decision tree of height h has at most 2^h leaves, because each comparison has two outcomes."},
-			{ID: "s3", Text: "The tree needs at least n! leaves to distinguish all n! orders of n distinct keys."},
-			{ID: "s4", Text: "Therefore 2^h is at least n!, so h is at least log2(n!)."},
-			{ID: "s5", Text: "Stirling's estimate gives h = Omega(n log n), so every comparison sort needs that many comparisons in the worst case."},
+			{ID: "s2", Text: "A decision tree of height $h$ has at most $2^h$ leaves, because each comparison has two outcomes."},
+			{ID: "s3", Text: "The tree needs at least $n!$ leaves to distinguish all $n!$ orders of $n$ distinct keys."},
+			{ID: "s4", Text: "Therefore $2^h$ is at least $n!$, so $h$ is at least $\\log_2(n!)$."},
+			{ID: "s5", Text: "Stirling's estimate gives $h = \\Omega(n \\log n)$, so every comparison sort needs that many comparisons in the worst case."},
 		},
 		Dependencies: []Dependency{
 			{From: "s1", To: "s2"},
@@ -501,7 +501,7 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 			{From: "s3", To: "s4"},
 			{From: "s4", To: "s5"},
 		},
-		Explanation: "A comparison tree for n keys has at least n factorial leaves, because each permutation must reach a distinct leaf. A binary tree with that many leaves has depth at least the logarithm of n factorial, which is Omega(n log n).",
+		Explanation: "A comparison tree for $n$ keys has at least $n$ factorial leaves, because each permutation must reach a distinct leaf. A binary tree with that many leaves has depth at least the logarithm of $n$ factorial, which is $\\Omega(n \\log n)$.",
 	},
 	{
 		ID:           "reason.proof.hash_lookup",
@@ -577,10 +577,10 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 		},
 		Steps: []Step{
 			{ID: "s1", Text: "An AVL tree keeps the heights of the left and right subtrees of every node within one."},
-			{ID: "s2", Text: "Let N(h) be the minimum number of nodes in an AVL tree of height h."},
-			{ID: "s3", Text: "Such a tree has a root, one subtree of height h-1 and another of height at least h-2, so N(h) is at least 1 + N(h-1) + N(h-2)."},
-			{ID: "s4", Text: "That recurrence grows at least as fast as the Fibonacci numbers, so N(h) is at least c times phi^h for some constants c > 0 and phi > 1."},
-			{ID: "s5", Text: "Therefore h is O(log n), and every AVL operation that follows one root-to-leaf path is O(log n)."},
+			{ID: "s2", Text: "Let $N(h)$ be the minimum number of nodes in an AVL tree of height $h$."},
+			{ID: "s3", Text: "Such a tree has a root, one subtree of height $h-1$ and another of height at least $h-2$, so $N(h)$ is at least $1 + N(h-1) + N(h-2)$."},
+			{ID: "s4", Text: "That recurrence grows at least as fast as the Fibonacci numbers, so $N(h)$ is at least $c$ times $\\phi^h$ for some constants $c > 0$ and $\\phi > 1$."},
+			{ID: "s5", Text: "Therefore $h$ is $O(\\log n)$, and every AVL operation that follows one root-to-leaf path is $O(\\log n)$."},
 		},
 		Dependencies: []Dependency{
 			{From: "s1", To: "s2"},
@@ -608,8 +608,8 @@ var dsaCatalogue = []Exercise{ // Assumption identification.
 			{ID: "s1", Text: "Represent each set by a rooted tree and store a rank at each root."},
 			{ID: "s2", Text: "Union by rank attaches the tree with smaller rank below the tree with larger rank."},
 			{ID: "s3", Text: "A node's depth increases only when its tree is attached below a tree of at least the same rank."},
-			{ID: "s4", Text: "Each time a node's depth increases, the rank of the root above it strictly increases; a rank-r root has at least 2^r nodes, so the height is at most log n."},
-			{ID: "s5", Text: "Before path compression is added, find therefore takes O(log n) time."},
+			{ID: "s4", Text: "Each time a node's depth increases, the rank of the root above it strictly increases; a rank-$r$ root has at least $2^r$ nodes, so the height is at most $\\log n$."},
+			{ID: "s5", Text: "Before path compression is added, find therefore takes $O(\\log n)$ time."},
 		},
 		Dependencies: []Dependency{
 			{From: "s1", To: "s2"},

@@ -137,10 +137,10 @@ var realAnalysisCatalogue = []Exercise{
 			Note:        "The statement and the distractors were written for this exercise.",
 		},
 		Options: []Option{
-			{ID: "o1", Text: "The sequence of (-1)^n."},
-			{ID: "o2", Text: "The sequence 1/n."},
-			{ID: "o3", Text: "The sequence n."},
-			{ID: "o4", Text: "The constant sequence 0."},
+			{ID: "o1", Text: "The sequence of $(-1)^n$."},
+			{ID: "o2", Text: "The sequence $1/n$."},
+			{ID: "o3", Text: "The sequence $n$."},
+			{ID: "o4", Text: "The constant sequence $0$."},
 		},
 		CounterexampleVerdicts: map[string]Verdict{
 			"o1": {HypothesesHold: true, ConclusionHold: false},
@@ -148,7 +148,7 @@ var realAnalysisCatalogue = []Exercise{
 			"o3": {HypothesesHold: false, ConclusionHold: false},
 			"o4": {HypothesesHold: true, ConclusionHold: true},
 		},
-		Explanation: "The alternating sequence stays between -1 and 1 but has two subsequential limits, so it does not converge. The sequence n is unbounded, and the other two converge.",
+		Explanation: "The alternating sequence stays between $-1$ and $1$ but has two subsequential limits, so it does not converge. The sequence $n$ is unbounded, and the other two converge.",
 	},
 	{
 		ID:           "reason.proof.monotone_supremum",
@@ -312,9 +312,9 @@ var realAnalysisCatalogue = []Exercise{
 		},
 		Options: []Option{
 			{ID: "o1", Text: "The decimal truncations of the square root of 2."},
-			{ID: "o2", Text: "The constant sequence 0."},
-			{ID: "o3", Text: "The sequence 1/n."},
-			{ID: "o4", Text: "The sequence (-1)^n."},
+			{ID: "o2", Text: "The constant sequence $0$."},
+			{ID: "o3", Text: "The sequence $1/n$."},
+			{ID: "o4", Text: "The sequence $(-1)^n$."},
 		},
 		CounterexampleVerdicts: map[string]Verdict{
 			"o1": {HypothesesHold: true, ConclusionHold: false},
@@ -398,10 +398,10 @@ var realAnalysisCatalogue = []Exercise{
 			Note:        "The statement and the distractors were written for this exercise.",
 		},
 		Options: []Option{
-			{ID: "o1", Text: "f_n(x) = x^n on [0, 1]."},
-			{ID: "o2", Text: "f_n(x) = x/n on [0, 1]."},
+			{ID: "o1", Text: "$f_n(x) = x^n$ on $[0, 1]$."},
+			{ID: "o2", Text: "$f_n(x) = x/n$ on $[0, 1]$."},
 			{ID: "o3", Text: "A sequence of discontinuous functions converging to zero."},
-			{ID: "o4", Text: "f_n(x) = 0 for every n."},
+			{ID: "o4", Text: "$f_n(x) = 0$ for every $n$."},
 		},
 		CounterexampleVerdicts: map[string]Verdict{
 			"o1": {HypothesesHold: true, ConclusionHold: false},
@@ -426,11 +426,11 @@ var realAnalysisCatalogue = []Exercise{
 			Note:        "The statement and the distractors were written for this exercise.",
 		},
 		Steps: []Step{
-			{ID: "s1", Text: "Fix a point x_0 and a positive epsilon."},
-			{ID: "s2", Text: "Choose an index N with the N-th function within epsilon over three of the limit everywhere."},
-			{ID: "s3", Text: "Continuity of that function at x_0 gives a delta for epsilon over three."},
+			{ID: "s1", Text: "Fix a point $x_0$ and a positive epsilon."},
+			{ID: "s2", Text: "Choose an index $N$ with the $N$-th function within epsilon over three of the limit everywhere."},
+			{ID: "s3", Text: "Continuity of that function at $x_0$ gives a delta for epsilon over three."},
 			{ID: "s4", Text: "For nearby points, the difference of limit values is bounded by three epsilon over three terms."},
-			{ID: "s5", Text: "That sum is below epsilon, so the limit is continuous at x_0."},
+			{ID: "s5", Text: "That sum is below epsilon, so the limit is continuous at $x_0$."},
 		},
 		Dependencies: []Dependency{
 			{From: "s1", To: "s2"},

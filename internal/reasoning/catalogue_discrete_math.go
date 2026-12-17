@@ -101,16 +101,16 @@ var discreteMathCatalogue = []Exercise{
 		KPOrdinal:    1,
 		KPLabel:      "Worked: every n > 1 factors into primes",
 		Kind:         KindAssumption,
-		Prompt:       "Select every condition needed to conclude P(n) for every n at least n_0 by strong induction.",
+		Prompt:       "Select every condition needed to conclude $P(n)$ for every $n$ at least $n_0$ by strong induction.",
 		Origin: Provenance{
 			SourceTitle: "Rosen, Discrete Mathematics and its Applications, strong induction",
 			Note:        "The statement and the distractors were written for this exercise.",
 		},
 		Options: []Option{
-			{ID: "o1", Text: "P holds at n_0."},
-			{ID: "o2", Text: "For every k at least n_0, P(n_0) through P(k) imply P(k + 1)."},
+			{ID: "o1", Text: "$P$ holds at $n_0$."},
+			{ID: "o2", Text: "For every $k$ at least $n_0$, $P(n_0)$ through $P(k)$ imply $P(k + 1)$."},
 			{ID: "o3", Text: "The values are drawn from a well-ordered set."},
-			{ID: "o4", Text: "P is monotone in n."},
+			{ID: "o4", Text: "$P$ is monotone in $n$."},
 			{ID: "o5", Text: "Only one base case is allowed."},
 		},
 		AssumptionRoles: map[string]Role{
